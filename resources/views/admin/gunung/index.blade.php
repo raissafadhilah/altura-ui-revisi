@@ -1,109 +1,127 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <title>Daftar Gunung - Admin</title>
-    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda Gunung</title>
+    @vite('resources/css/app.css')
 </head>
-<body>
-    <h2>Daftar Gunung</h2>
 
-    @if(session('success'))
-        <p style="color:green;">{{ session('success') }}</p>
-    @endif
+<body class="bg-white">
 
-    @isset($weather)
-        <div style="background:#e3f2fd;padding:10px;border-radius:8px;margin-bottom:15px;">
-            <h3>🌤️ Cuaca Gunung Gede (Contoh)</h3>
-            <p><strong>Suhu:</strong> {{ $weather['main']['temp'] ?? '-' }}°C</p>
-            <p><strong>Kelembapan:</strong> {{ $weather['main']['humidity'] ?? '-' }}%</p>
-            <p><strong>Kondisi:</strong> {{ $weather['weather'][0]['description'] ?? '-' }}</p>
+<!-- ================= NAVBAR ================= -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-transparent backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-8 py-4 flex justify-between items-center">
+
+        <!-- Logo -->
+        <div class="text-white font-bold text-2xl tracking-wide flex items-center gap-2">
+            <span class="text-3xl">△</span>
+            Altura
         </div>
-    @endisset
 
-    <a href="{{ route('admin.gunung.create') }}"><button>Tambah</button></a>
-    <a href="{{ route('admin.logout') }}"><button>Logout</button></a>
+        <!-- Menu tengah -->
+        <ul class="flex items-center space-x-10 text-white font-semibold">
+            <li><a href="#" class="hover:text-gray-200 transition">Gunung</a></li>
+            <li><a href="#" class="hover:text-gray-200 transition">Artikel</a></li>
+            <li><a href="#" class="hover:text-gray-200 transition">Komunitas</a></li>
+        </ul>
 
-    <table border="1" cellpadding="8" cellspacing="0" style="margin-top:15px;">
-        <thead>
-            <tr>
-                <th>No</th>
-                <th>Nama Gunung</th>
-                <th>Foto</th>
-                <th>Deskripsi</th>
-                <th>Tips</th>
-                <th>Estimasi Pendakian</th>
-                <th>Latitude</th>
-                <th>Longitude</th>
-                <th>Cuaca</th>
-                <th>Aksi</th>
-            </tr>
-        </thead>
-        <tbody>
-            @forelse($gunungs as $index => $gunung)
-                <tr>
-                    <td>{{ $index + 1 }}</td>
-                    <td>{{ $gunung->nama_gunung }}</td>
-                    <td>
-                        @if($gunung->foto)
-                            <img src="{{ asset('storage/'.$gunung->foto) }}" width="100">
-                        @else
-                            Tidak ada foto
-                        @endif
-                    </td>
-                    <td>{{ Str::limit($gunung->deskripsi, 50) }}</td>
-                    <td>{{ Str::limit($gunung->tips, 50) }}</td>
-                    <td>{{ $gunung->estimasi_pendakian ?? '-' }}</td>
-                    <td>{{ $gunung->latitude ?? '-' }}</td>
-                    <td>{{ $gunung->longitude ?? '-' }}</td>
-                    <td id="cuaca-{{ $gunung->id }}">Memuat...</td>
-                    <td>
-                        <a href="{{ route('admin.gunung.edit', $gunung->id) }}"><button>Edit</button></a>
-                        <form action="{{ route('admin.gunung.destroy', $gunung->id) }}" method="POST" style="display:inline;">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" onclick="return confirm('Yakin mau hapus?')">Hapus</button>
-                        </form>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="10">Belum ada data.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+        <!-- Tombol Komunitas -->
+        <a href="#"
+           class="px-5 py-2 bg-white/20 text-white rounded-xl backdrop-blur-lg hover:bg-white/30 transition font-medium">
+           Ikuti Komunitas
+        </a>
+    </div>
+</nav>
 
-    <script>
-        const gunungs = @json($gunungs);
+<!-- SPACER NAVBAR -->
+<div class="h-24"></div>
 
-        function renderWeatherCell(id, data) {
-            const el = document.getElementById('cuaca-' + id);
-            if (!el) return;
-            if (data.error) {
-                el.innerHTML = '<em style="color:red;">' + data.error + '</em>';
-                return;
-            }
-            const icon = data.icon ? `<img src="https://openweathermap.org/img/wn/${data.icon}.png" alt=""> ` : '';
-            el.innerHTML = `${icon}<b>${data.description ?? '-'}</b><br>
-                            🌡 ${data.temp ?? '-'}°C<br>
-                            💧 ${data.humidity ?? '-'}%<br>
-                            💨 ${data.wind ?? '-'} m/s`;
-        }
+<!-- ================= HERO SECTION ================= -->
+<section class="relative w-full h-[620px] rounded-b-[40px] overflow-hidden">
 
-        gunungs.forEach(g => {
-            const id = g.id;
-            const cell = document.getElementById('cuaca-' + id);
-            if (!cell) return;
+    <!-- Background -->
+    <img src="https://images.unsplash.com/photo-1536983384728-2042e6a474f1"
+         class="absolute inset-0 w-full h-full object-cover">
 
-            if (g.latitude && g.longitude) {
-                fetch(`/admin/gunung/${id}/weather`)
-                    .then(r => r.json())
-                    .then(json => renderWeatherCell(id, json))
-                    .catch(() => renderWeatherCell(id, { error: 'Gagal koneksi' }));
-            } else {
-                cell.innerHTML = '<span style="color:gray;">(Belum ada koordinat)</span>';
-            }
-        });
-    </script>
+    <!-- Overlay gradient -->
+   <div class="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,42,102,0.7),rgba(0,75,153,0.2))]"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 max-w-4xl mx-auto text-center pt-32 px-6">
+        <h1 class="text-white text-5xl font-extrabold leading-tight drop-shadow-xl">
+            Ayo Eksplorasi <br> Gunung Bersama!
+        </h1>
+
+        <p class="text-white/90 mt-4 text-lg">
+            Dapatkan informasi real-time tentang cuaca, jalur, dan status pendakian gunung favoritmu.
+        </p>
+
+        <!-- Populer section -->
+        <div class="mt-8 text-white font-medium space-x-4 text-sm">
+            <span class="opacity-70">Populer:</span>
+            <a href="#" class="hover:underline">Gn. Rinjani</a>
+            <a href="#" class="hover:underline">Gn. Gede</a>
+            <a href="#" class="hover:underline">Gn. Prau</a>
+            <a href="#" class="hover:underline">Gn. Papandayan</a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= TEMUKAN GUNUNGMU ================= -->
+<section class="max-w-7xl mx-auto px-8 py-20">
+
+    <!-- Header Section -->
+    <div class="flex justify-between items-start mb-12">
+        <div>
+            <p class="text-gray-500 font-medium">Gunung</p>
+            <h2 class="text-4xl font-bold text-gray-900">Temukan Gunungmu</h2>
+        </div>
+
+        <p class="text-gray-600 max-w-md">
+            Pilih dari gunung yang sedang buka — dengan informasi cuaca, status, dan komunitas terverifikasi.
+        </p>
+    </div>
+
+    <!-- CARD GRID (3 sesuai desain Figma) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+
+        <!-- Card 1 -->
+        <div class="group bg-white rounded-3xl shadow-md overflow-hidden hover:shadow-xl transition">
+            <div class="h-64 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1529927066849-69c437f5f19b"
+                     class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            </div>
+            <div class="p-5">
+                <h3 class="text-2xl font-semibold text-gray-900">Gunung Rinjani</h3>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="group bg-white rounded-3xl shadow-md overflow-hidden hover:shadow-xl transition">
+            <div class="h-64 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e"
+                     class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            </div>
+            <div class="p-5">
+                <h3 class="text-2xl font-semibold text-gray-900">Gunung Gede</h3>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="group bg-white rounded-3xl shadow-md overflow-hidden hover:shadow-xl transition">
+            <div class="h-64 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027"
+                     class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            </div>
+            <div class="p-5">
+                <h3 class="text-2xl font-semibold text-gray-900">Gunung Prau</h3>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
 </body>
 </html>
