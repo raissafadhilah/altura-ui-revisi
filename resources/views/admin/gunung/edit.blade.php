@@ -80,6 +80,12 @@
         <label>Estimasi Pendakian</label>
         <input type="text" name="estimasi_pendakian" value="{{ old('estimasi_pendakian', $gunung->estimasi_pendakian) }}">
 
+        <label class="flex items-center gap-2">
+            <input type="checkbox" name="is_popular" value="1" {{ isset($gunung) && $gunung->is_popular ? 'checked' : '' }}>
+            Populer
+        </label>
+
+
         <!-- Foto utama -->
         <label>Foto Gunung</label>
         <input type="file" name="foto">

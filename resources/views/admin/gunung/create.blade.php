@@ -88,6 +88,13 @@
         <label>Foto View 5:</label>
         <input type="file" name="foto_view5">
 
+        <label class="flex items-center gap-2">
+            <input type="checkbox" name="is_popular" value="1" {{ isset($gunung) && $gunung->is_popular ? 'checked' : '' }}>
+            Populer
+        </label>
+
+
+
         <div class="button-group">
             <button type="submit">Simpan</button>
             <a href="{{ route('admin.gunung.index') }}"><button type="button">Kembali</button></a>

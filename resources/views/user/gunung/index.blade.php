@@ -49,47 +49,49 @@
 
     <!-- HERO SECTION -->
     <section 
-    class="relative h-[90vh] bg-cover bg-center overflow-hidden"
-    style="background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&q=80');"
->
-    <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-transparent"></div>
+        class="relative h-[90vh] bg-cover bg-center overflow-hidden"
+        style="background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&q=80');"
+    >
+        <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-transparent"></div>
 
-    <div class="relative z-10 flex flex-col justify-center items-center text-center h-full px-6">
+        <div class="relative z-10 flex flex-col justify-center items-center text-center h-full px-6">
 
-        <h1 class="text-5xl md:text-7xl font-bold text-white leading-tight drop-shadow-hero">
-            Ayo Eksplorasi<br>Gunung Bersama!
-        </h1>
+            <h1 class="text-5xl md:text-7xl font-bold text-white leading-tight drop-shadow-hero">
+                Ayo Eksplorasi<br>Gunung Bersama!
+            </h1>
 
-        <p class="text-white/90 text-xl md:text-2xl mt-6 max-w-2xl">
-            Dapatkan informasi real-time tentang cuaca, jalur, dan status pendakian gunung favoritmu.
-        </p>
+            <p class="text-white/90 text-xl md:text-2xl mt-6 max-w-2xl">
+                Dapatkan informasi real-time tentang cuaca, jalur, dan status pendakian gunung favoritmu.
+            </p>
 
-        <div class="flex flex-wrap justify-center gap-6 mt-4 text-white text-lg md:text-xl font-semibold">
-            <span class="opacity-90">Populer :</span>
+            <!-- POPULER -->
+            <div class="flex flex-wrap justify-center gap-6 mt-4 text-white text-lg md:text-xl font-semibold">
 
-            <span class="relative pb-1">
-                Gn. Rinjani
-                <span class="absolute left-0 right-0 -bottom-[2px] h-[3px] bg-white rounded-full"></span>
-            </span>
+                <span class="opacity-90">Populer :</span>
 
-            <span class="relative pb-1">
-                Gn. Gede
-                <span class="absolute left-0 right-0 -bottom-[2px] h-[3px] bg-white rounded-full"></span>
-            </span>
+                <a href="{{ route('user.gunung.show', 6) }}" class="relative pb-1 hover:opacity-80">
+                    Gn. Rinjani
+                    <span class="absolute left-0 right-0 -bottom-[2px] h-[3px] bg-white rounded-full"></span>
+                </a>
 
-            <span class="relative pb-1">
-                Gn. Prau
-                <span class="absolute left-0 right-0 -bottom-[2px] h-[3px] bg-white rounded-full"></span>
-            </span>
+                <a href="{{ route('user.gunung.show', 7) }}" class="relative pb-1 hover:opacity-80">
+                    Gn. Gede
+                    <span class="absolute left-0 right-0 -bottom-[2px] h-[3px] bg-white rounded-full"></span>
+                </a>
 
-            <span class="relative pb-1">
-                Gn. Papandayan
-                <span class="absolute left-0 right-0 -bottom-[2px] h-[3px] bg-white rounded-full"></span>
-            </span>
+                <a href="{{ route('user.gunung.show', 8) }}" class="relative pb-1 hover:opacity-80">
+                    Gn. Prau
+                    <span class="absolute left-0 right-0 -bottom-[2px] h-[3px] bg-white rounded-full"></span>
+                </a>
+
+                <a href="{{ route('user.gunung.show', 9) }}" class="relative pb-1 hover:opacity-80">
+                    Gn. Papandayan
+                    <span class="absolute left-0 right-0 -bottom-[2px] h-[3px] bg-white rounded-full"></span>
+                </a>
+            </div>
+
         </div>
-
-</section>
-
+    </section>
 
     <!-- SECTION TEMUKAN GUNUNGMU -->
     <section id="gunung" class="max-w-7xl mx-auto px-8 py-20">
@@ -108,7 +110,6 @@
                     style="background-image: url('{{ $item->foto ? asset("storage/" . $item->foto) : "https://via.placeholder.com/400x300" }}')">
                 </div>
 
-
                 <div class="p-6">
                     <h3 class="text-2xl font-semibold mb-2">{{ $item->nama_gunung }}</h3>
 
@@ -116,7 +117,7 @@
                     <p class="text-gray-700 font-medium">{{ $item->estimasi_pendakian ?? '-' }}</p>
 
                     <a href="{{ route('user.gunung.show', $item->id) }}"
-                    class="block mt-6 text-center bg-alturaBlue text-white py-3 rounded-full hover:bg-opacity-90 transition">
+                        class="block mt-6 text-center bg-alturaBlue text-white py-3 rounded-full hover:bg-opacity-90 transition">
                         Detail Gunung
                     </a>
                 </div>
@@ -125,9 +126,8 @@
             @endforeach
         </div>
 
-
         <div class="text-center mt-16">
-            <a href="#" class="px-8 py-3 bg-alturaPurple text-white rounded-full text-lg hover:bg-opacity-90 transition">
+            <a href="{{ route('user.gunung.explore') }}" class="px-8 py-3 bg-alturaPurple text-white rounded-full text-lg hover:bg-opacity-90 transition">
                 Eksplorasi Gunung Lainnya
             </a>
         </div>

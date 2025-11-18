@@ -8,13 +8,17 @@ use App\Http\Controllers\User\GunungController as UserGunungController;
 
 Route::get('/', [UserGunungController::class, 'index'])->name('home');
 Route::get('/gunung', [UserGunungController::class, 'index'])->name('user.gunung.index');
+
 Route::get('/gunung/{gunung}', [UserGunungController::class, 'show'])->name('user.gunung.show');
+
+Route::get('/eksplorasi', [UserGunungController::class, 'explore'])->name('user.gunung.explore');
+
 Route::get('/admin/login', [AuthController::class, 'showLoginForm'])->name('admin.login');
 Route::post('/admin/login', [AuthController::class, 'login'])->name('admin.login.submit');
 Route::get('/admin/logout', [AuthController::class, 'logout'])->name('admin.logout');
 
 Route::middleware(['admin'])->group(function () {
-
+    
     Route::get('/admin', [WeatherController::class, 'show'])->name('admin.index');
 
     Route::prefix('admin/gunung')->name('admin.gunung.')->group(function () {

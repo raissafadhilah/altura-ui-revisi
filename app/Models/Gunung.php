@@ -23,6 +23,7 @@ class Gunung extends Model
     'foto_view3',
     'foto_view4',
     'foto_view5',
+    'is_popular',
 ];
 
 }

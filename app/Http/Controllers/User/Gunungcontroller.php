@@ -8,21 +8,22 @@ use Illuminate\Support\Facades\Http;
 
 class GunungController extends Controller
 {
-    /**
-     * Tampilkan daftar semua gunung
-     */
     public function index()
     {
-        $gunungs = Gunung::all();
+        $gunungs = Gunung::where('is_popular', true)->get(); // tampilkan hanya populer di homepage
         return view('user.gunung.index', compact('gunungs'));
     }
 
-    /**
-     * Tampilkan detail gunung beserta cuaca real-time
-     */
+    public function explore()
+    {
+        $gunungs = Gunung::all(); // semua gunung masuk explore
+        return view('user.gunung.explore', compact('gunungs'));
+    }
+
     public function show(Gunung $gunung)
     {
         $cuaca = '-';
+        $suhu  = '-';
 
         if ($gunung->latitude && $gunung->longitude) {
             $apiKey = env('OPENWEATHER_API_KEY');
@@ -33,24 +34,17 @@ class GunungController extends Controller
                     'lon' => $gunung->longitude,
                     'appid' => $apiKey,
                     'units' => 'metric',
-                    'lang' => 'id', 
+                    'lang' => 'id',
                 ]);
 
                 if ($res->ok()) {
-                    $data = $res->json();
+                    $data  = $res->json();
                     $cuaca = $data['weather'][0]['description'] ?? '-';
-                    $suhu = $data['main']['temp'] ?? '-';
-                } else {
-                    $cuaca = '-';
-                    $suhu = '-';
+                    $suhu  = $data['main']['temp'] ?? '-';
                 }
             } catch (\Exception $e) {
-                // Jika API gagal, tampilkan "-"
-                $cuaca = '-';
-                $suhu = '-';
+                // abaikan error
             }
-        } else {
-            $suhu = '-';
         }
 
         return view('user.gunung.show', compact('gunung', 'cuaca', 'suhu'));
