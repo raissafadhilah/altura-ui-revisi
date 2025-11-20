@@ -49,8 +49,9 @@
 
     <!-- HERO SECTION -->
     <section 
-        class="relative h-[90vh] bg-cover bg-center overflow-hidden"
-        style="background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&q=80');"
+        class="relative h-[100vh] bg-cover bg-center overflow-hidden"
+        style="background-image: url('/storage/image2.jpg');"
+
     >
         <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-transparent"></div>
 
@@ -95,39 +96,48 @@
 
     <!-- SECTION TEMUKAN GUNUNGMU -->
     <section id="gunung" class="max-w-7xl mx-auto px-8 py-20">
-        <div class="flex flex-col-reverse md:flex-row justify-between items-start mb-12">
-            <h2 class="text-4xl font-bold">Temukan Gunungmu</h2>
-            <p class="max-w-md text-gray-600 text-lg md:ml-10 mb-6 md:mb-0">
+        <div class="flex flex-col-reverse md:flex-row justify-between items-start mb-12 md:items-center">
+            <div class="mb-4 md:mb-0">
+                <p class="text-gray-600 text-lg mb-2" style="font-family: 'Zalando Sans', sans-serif;">
+                    Gunung
+                </p>
+                <h1 class="text-4xl font-bold" style="font-family: 'Zalando Sans', sans-serif;">
+                    Temukan Gunungmu
+                </h1>
+            </div>
+           <p class="max-w-md text-gray-600 text-lg md:ml-10 mt-2" style="font-family: 'Zalando Sans', sans-serif;">
                 Pilih dari gunung yang sedang buka — dengan informasi cuaca, status, dan komunitas terverifikasi.
             </p>
+
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+    </section>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 justify-center">
             @foreach($gunungs as $item)
-            <div class="bg-white rounded-xl2 overflow-hidden shadow-lg hover:shadow-2xl transition border border-gray-200">
+            <div class="bg-white rounded-xl2 overflow-hidden shadow-lg hover:shadow-2xl transition border border-gray-200 mx-auto"
+                style="width: 405.36px;">
+                <div class="relative bg-cover bg-center"
+                    style="
+                        background-image: url('{{ $item->foto ? asset("storage/" . $item->foto) : "https://via.placeholder.com/400x300" }}');
+                        width: 100%;
+                        height: 563px;
+                    ">
+                    <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 text-center">
+                        <h3 class="text-2xl font-semibold text-white drop-shadow-lg"
+                            style="font-family: 'Zalando Sans', sans-serif;">
+                            {{ $item->nama_gunung }}
+                        </h3>
+                    </div>
 
-                <div class="h-60 bg-cover bg-center"
-                    style="background-image: url('{{ $item->foto ? asset("storage/" . $item->foto) : "https://via.placeholder.com/400x300" }}')">
-                </div>
-
-                <div class="p-6">
-                    <h3 class="text-2xl font-semibold mb-2">{{ $item->nama_gunung }}</h3>
-
-                    <p class="text-gray-500 text-base">Estimasi Pendakian:</p>
-                    <p class="text-gray-700 font-medium">{{ $item->estimasi_pendakian ?? '-' }}</p>
-
-                    <a href="{{ route('user.gunung.show', $item->id) }}"
-                        class="block mt-6 text-center bg-alturaBlue text-white py-3 rounded-full hover:bg-opacity-90 transition">
-                        Detail Gunung
-                    </a>
                 </div>
 
             </div>
             @endforeach
         </div>
 
+    <!-- BUTTON EKSPLORASI GUNUNG LAINNYA -->
         <div class="text-center mt-16">
-            <a href="{{ route('user.gunung.explore') }}" class="px-8 py-3 bg-alturaPurple text-white rounded-full text-lg hover:bg-opacity-90 transition">
+            <a href="{{ route('user.gunung.explore') }}" 
+            class="px-8 py-3 bg-black text-white rounded-full text-lg hover:bg-gray-800 transition">
                 Eksplorasi Gunung Lainnya
             </a>
         </div>

@@ -39,25 +39,27 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
 
             @foreach($gunungs as $item)
-            <div class="bg-white rounded-xl2 overflow-hidden shadow-lg hover:shadow-2xl transition border border-gray-200">
-
-                <div class="h-60 bg-cover bg-center"
+            <div class="relative rounded-2xl overflow-hidden shadow-lg group">
+            <div class="h-[500px] bg-cover bg-center"
                      style="background-image: url('{{ $item->foto ? asset("storage/" . $item->foto) : "https://via.placeholder.com/400x300" }}')">
                 </div>
 
-                <div class="p-6">
-                    <h3 class="text-2xl font-semibold mb-2">{{ $item->nama_gunung }}</h3>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+            <div class="absolute bottom-0 p-6 text-white">
+                <h3 class="text-2xl font-semibold mb-2">{{ $item->nama_gunung }}</h3>
 
-                    <p class="text-gray-500 text-base">Estimasi Pendakian:</p>
-                    <p class="text-gray-700 font-medium">{{ $item->estimasi_pendakian ?? '-' }}</p>
-
-                    <a href="{{ route('user.gunung.show', $item->id) }}"
-                       class="block mt-6 text-center bg-alturaBlue text-white py-3 rounded-full hover:bg-opacity-90 transition">
-                        Detail Gunung
-                    </a>
-                </div>
+                <p class="text-sm text-gray-200 line-clamp-3">
+                    {{ $item->deskripsi ?? 'Tidak ada deskripsi.' }}
+                </p>
+                <a href="{{ route('user.gunung.show', $item->id) }}"
+                class="inline-block mt-4 bg-white/20 backdrop-blur-md text-white px-5 py-2 rounded-full border border-white/40 hover:bg-white/30 transition">
+                    Detail Gunung
+                </a>
 
             </div>
+
+        </div>
+
             @endforeach
 
         </div>
